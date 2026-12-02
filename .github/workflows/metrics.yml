@@ -26,7 +26,7 @@ jobs:
         run: python scripts/generate_metrics.py
       - name: Validate generated SVGs
         run: |
-          python -c "import xml.etree.ElementTree as E; from pathlib import Path; p=Path('assets/metrics'); [E.parse(p/n) for n in ('stats.svg','languages.svg','activity.svg','heatmap.svg','achievements.svg')]"
+          python -c "import xml.etree.ElementTree as E; from pathlib import Path; p=Path('assets/metrics'); [E.parse(p/n) for n in ('stats.svg','languages.svg','activity.svg','heatmap.svg','achievements.svg','repository-health.svg')]"
       - name: Publish metrics
         run: |
           git config user.name "github-actions[bot]"
