@@ -10,16 +10,26 @@
 
 I'm Sayantan Ghosh, a computer science engineering student at SRMIST, exploring intelligent systems, full-stack development and network engineering. I build prototypes that turn complex ideas into practical, testable software.
 
+<img src="assets/terminal.svg" width="100%" alt="Terminal introduction: Sayantan Ghosh, computer science engineering, intelligent systems, full stack and network engineering"/>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
 ## `02 // ACTIVE PROJECTS`
 
-| Project | Mission |
-| :--- | :--- |
-| [J.A.R.V.I.S](https://github.com/axel4u/J.A.R.V.I.S) | Multilingual personal AI operating system in development |
-| [SignalLoop](https://github.com/axel4u/Signal-Loop) | Explainable, human-in-the-loop decision intelligence |
-| [Wireless TCP Simulator](https://github.com/axel4u/Wireless-TCP-Simulator) | Discrete-event research simulator for wireless TCP recovery |
-| [STP LAN Simulator](https://github.com/axel4u/STP-BASED-LOOP-BASED-LAN-SIMULATOR-) | Interactive Ethernet and spanning-tree educational lab |
-| [BENGAL ONE](https://github.com/axel4u/BENGAL-ONE) | Local-first civic technology prototype |
-| [Parking Android](https://github.com/axel4u/Parking_android) | Android parking application project |
+<div align="center">
+
+<a href="https://github.com/axel4u/J.A.R.V.I.S"><img src="assets/projects/jarvis.svg" width="48%" alt="J.A.R.V.I.S"/></a>
+<a href="https://github.com/axel4u/Signal-Loop"><img src="assets/projects/signal.svg" width="48%" alt="SignalLoop"/></a>
+<a href="https://github.com/axel4u/Wireless-TCP-Simulator"><img src="assets/projects/tcp.svg" width="48%" alt="Wireless TCP Simulator"/></a>
+<a href="https://github.com/axel4u/STP-BASED-LOOP-BASED-LAN-SIMULATOR-"><img src="assets/projects/stp.svg" width="48%" alt="STP LAN Simulator"/></a>
+<a href="https://github.com/axel4u/BENGAL-ONE"><img src="assets/projects/bengal.svg" width="48%" alt="BENGAL ONE"/></a>
+<a href="https://github.com/axel4u/Parking_android"><img src="assets/projects/parking.svg" width="48%" alt="Parking Android"/></a>
+
+</div>
+
+[J.A.R.V.I.S](https://github.com/axel4u/J.A.R.V.I.S) · [SignalLoop](https://github.com/axel4u/Signal-Loop) · [Wireless TCP Simulator](https://github.com/axel4u/Wireless-TCP-Simulator) · [STP LAN Simulator](https://github.com/axel4u/STP-BASED-LOOP-BASED-LAN-SIMULATOR-) · [BENGAL ONE](https://github.com/axel4u/BENGAL-ONE) · [Parking Android](https://github.com/axel4u/Parking_android)
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## `03 // TECH ARSENAL`
 
@@ -35,12 +45,16 @@ I'm Sayantan Ghosh, a computer science engineering student at SRMIST, exploring 
 
 <img src="https://skillicons.dev/icons?i=mysql,mongodb,git,github,postman,vscode&amp;theme=dark" alt="MySQL, MongoDB, Git, GitHub, Postman, VS Code"/>
 
+<img src="assets/divider.svg" width="100%" alt=""/>
+
 ## `04 // SYSTEM TELEMETRY`
 
 <div align="center">
 <img src="https://github-readme-stats.vercel.app/api?username=axel4u&amp;show_icons=true&amp;theme=dark&amp;bg_color=080b12&amp;title_color=00ff9c&amp;icon_color=00e5ff&amp;text_color=cbd5e1&amp;hide_border=true" alt="GitHub statistics"/>
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=axel4u&amp;layout=compact&amp;bg_color=080b12&amp;title_color=00ff9c&amp;text_color=cbd5e1&amp;hide_border=true" alt="Repository language distribution"/>
 </div>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## `05 // CONTRIBUTION MATRIX`
 
