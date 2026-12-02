@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="12" viewBox="0 0 900 12"><path d="M0 6H900" stroke="#185449"/><path d="M0 6H100 M800 6H900" stroke="#00ff9c" stroke-width="2"/><rect x="0" y="4" width="65" height="4" rx="2" fill="#00e5ff"><animate attributeName="x" values="0;835;0" dur="9s" repeatCount="indefinite"/></rect></svg>
