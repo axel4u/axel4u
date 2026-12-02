@@ -69,6 +69,42 @@ def generate():
     h=max(120,90+32*min(len(events),6))
     body += txt(24,h-18,"Recent public events (excluding profile automation) // "+stamp,12)
     result["activity.svg"]=svg("03 // ACTIVITY FEED",h,body)
+    # Public event heatmap: bounded by the GitHub Events API, not the full contribution calendar.
+    from datetime import timedelta
+    today = datetime.now(timezone.utc).date()
+    recent = pages("/users/" + USER + "/events/public")
+    recent = [e for e in recent if e.get("repo", {}).get("name") != USER + "/" + USER]
+    days = Counter(e["created_at"][:10] for e in recent)
+    start = today - timedelta(days=83)
+    body = ""
+    palette = ["#10231f","#185449","#008764","#00c98a","#00ff9c"]
+    for i in range(84):
+        day = start + timedelta(days=i)
+        n = days[day.isoformat()]
+        x, y = 24+(i//7)*28, 55+(i%7)*22
+        body += f'<rect x="{x}" y="{y}" width="20" height="17" rx="3" fill="{palette[min(n,4)]}"><title>{day}: {n} public events</title></rect>'
+    body += txt(390,80,"PUBLIC EVENTS / LAST 84 DAYS",16,"#00e5ff")
+    body += txt(390,110,sum(days[(start+timedelta(days=i)).isoformat()] for i in range(84)),30,"#00ff9c")
+    body += txt(390,145,"Darker = fewer returned events",13)
+    body += txt(24,235,"Events API is limited; empty cells may mean unavailable history.",12)
+    result["heatmap.svg"] = svg("04 // PUBLIC ACTIVITY HEATMAP",252,body)
+    counts = Counter(e["type"] for e in recent)
+    achievements = [
+        ("PROJECT BUILDER",len(repos),3,"public non-fork projects"),
+        ("PUSH PROTOCOL",counts["PushEvent"],5,"recent public push events"),
+        ("COLLABORATOR",counts["PullRequestEvent"],1,"recent public PR events"),
+        ("MULTILINGUAL",len(totals),3,"languages in public projects"),
+    ]
+    body = ""
+    for i,(label,value,target,detail) in enumerate(achievements):
+        x,y = 24+(i%2)*435, 55+(i//2)*86
+        unlocked = value >= target
+        color = "#00ff9c" if unlocked else "#a5b9c7"
+        body += f'<rect x="{x}" y="{y}" width="415" height="74" rx="6" fill="#10231f" stroke="{color}"/>'
+        body += txt(x+12,y+23,label,15,color)+txt(x+12,y+44,f"{value}/{target} {detail}",12)
+        body += txt(x+12,y+62,"UNLOCKED" if unlocked else "IN PROGRESS",11,color)
+    body += txt(24,245,"Custom live milestones; event-based badges may change as history expires.",12)
+    result["achievements.svg"] = svg("05 // ACHIEVEMENT PROTOCOL",262,body)
     OUT.mkdir(parents=True,exist_ok=True)
     for name,content in result.items():
         (OUT/name).write_text(content,encoding="utf-8")
