@@ -105,6 +105,19 @@ def generate():
         body += txt(x+12,y+62,"UNLOCKED" if unlocked else "IN PROGRESS",11,color)
     body += txt(24,245,"Custom live milestones; event-based badges may change as history expires.",12)
     result["achievements.svg"] = svg("05 // ACHIEVEMENT PROTOCOL",262,body)
+    # Public repository metadata only; never infer CI success from recent pushes.
+    body = ""
+    for i, project in enumerate(sorted(repos, key=lambda r: r["pushed_at"] or "", reverse=True)):
+        y = 62 + i*64
+        state = "ARCHIVED" if project["archived"] else "NOT ARCHIVED"
+        body += txt(24,y,project["name"][:52],17,"#00ff9c")
+        body += txt(24,y+22,f"Last push: {(project['pushed_at'] or 'unknown')[:10]} | {state}",14,"#00e5ff")
+        body += txt(24,y+42,f"Stars: {project['stargazers_count']} | Forks: {project['forks_count']} | Open issues + PRs: {project['open_issues_count']}",13)
+    if not repos:
+        body += txt(24,72,"No public non-fork project repositories returned.")
+    h = max(125,90+64*len(repos))
+    body += txt(24,h-18,"Public metadata only; not a CI, security or code-quality assessment. "+stamp,12)
+    result["repository-health.svg"] = svg("06 // REPOSITORY STATUS",h,body)
     OUT.mkdir(parents=True,exist_ok=True)
     for name,content in result.items():
         (OUT/name).write_text(content,encoding="utf-8")
